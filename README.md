@@ -16,7 +16,7 @@ For a step-by-step walkthrough, see the Neon guide [Implement SAML and OIDC SSO 
 ## Prerequisites
 
 - A [WorkOS account](https://dashboard.workos.com/signup). The staging environment includes a Test Organization with a Test Identity Provider.
-- A [Neon account](https://console.neon.tech/signup) and the [Neon CLI](https://neon.com/docs/cli/install) 9.23.0 or later.
+- A [Neon account](https://console.neon.tech/signup), the [Neon CLI](https://neon.com/docs/cli/install) 9.23.0 or later, and `psql`.
 - Node.js 22.11 or later.
 
 ## Set up
@@ -58,10 +58,10 @@ WORKOS_SYNC_STATUS_TOKEN=<output of openssl rand -hex 32>
 neon deploy --env .env.local
 ```
 
-The first backfill runs within 5 minutes and creates the `workos` schema. After that, the function polls WorkOS every minute. To check it, send the status token to the function URL that `neon deploy` prints:
+The first backfill runs within 5 minutes and creates the `workos` schema. After that, the function polls WorkOS every minute. To check it, send the status token to the function's `/status` route. Replace `<function-host>` with the host of the function URL that `neon deploy` prints:
 
 ```bash
-curl -H "Authorization: Bearer <WORKOS_SYNC_STATUS_TOKEN>" <function-url>/status
+curl -H "Authorization: Bearer <WORKOS_SYNC_STATUS_TOKEN>" https://<function-host>/status
 ```
 
 Until the `workos` schema exists, the app skips the mirror. It finds organizations with the WorkOS API and doesn't check directories.
