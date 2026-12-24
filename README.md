@@ -2,6 +2,8 @@
 
 A Next.js app that signs users in with the [WorkOS SSO API](https://workos.com/docs/sso) and keeps users, organizations, and sessions in Lakebase Postgres on [Neon](https://neon.com). The [WorkOS sync engine](https://github.com/workos/sync-engine) runs on the same Neon branch as a Neon Function and mirrors SSO connections, organization domains, and directory users into a `workos` schema.
 
+For a step-by-step walkthrough, see the Neon guide [Implement SAML and OIDC SSO with WorkOS and Lakebase Postgres](https://neon.com/docs/guides/auth-workos-sso).
+
 ## How it works
 
 1. The user enters a work email. The app finds the WorkOS organization that verified the email's domain, in the mirror or with the WorkOS API.
